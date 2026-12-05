@@ -1,0 +1,109 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              Int             @id @default(autoincrement())
+  name            String          @db.VarChar(120)
+  email           String          @unique @db.VarChar(190)
+  password        String          @db.VarChar(255)
+  temperatureUnit String          @default("celsius") @db.VarChar(10)
+  windUnit        String          @default("kmh") @db.VarChar(10)
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  favorites       Favorite[]
+  alerts          Alert[]
+  searchHistory   SearchHistory[]
+}
+
+model City {
+  id           Int             @id @default(autoincrement())
+  name         String          @db.VarChar(120)
+  slug         String          @unique @db.VarChar(140)
+  state        String          @default("SP") @db.VarChar(2)
+  region       String          @default("Litoral Norte") @db.VarChar(80)
+  latitude     Float
+  longitude    Float
+  description  String?         @db.Text
+  accent       String          @default("#0f9488") @db.VarChar(20)
+  beaches      Beach[]
+  favorites    Favorite[]
+  alerts       Alert[]
+  searchHistory SearchHistory[]
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  @@index([name])
+}
+
+model Beach {
+  id          Int       @id @default(autoincrement())
+  name        String    @db.VarChar(120)
+  slug        String    @unique @db.VarChar(140)
+  latitude    Float
+  longitude   Float
+  orientation String?   @db.VarChar(120)
+  bestFor     String?   @db.VarChar(160)
+  description String?   @db.Text
+  cityId      Int
+  city        City      @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  favorites   Favorite[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([cityId])
+  @@index([name])
+}
+
+model Favorite {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cityId    Int?
+  city      City?    @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  beachId   Int?
+  beach     Beach?   @relation(fields: [beachId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, cityId])
+  @@unique([userId, beachId])
+  @@index([userId])
+  @@index([cityId])
+  @@index([beachId])
+}
+
+model Alert {
+  id                Int      @id @default(autoincrement())
+  name              String   @db.VarChar(120)
+  rainProbability   Int?
+  windSpeed         Float?
+  waveHeight        Float?
+  active            Boolean  @default(true)
+  userId            Int
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cityId            Int
+  city              City     @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([userId])
+  @@index([cityId])
+}
+
+model SearchHistory {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cityId    Int?
+  city      City?    @relation(fields: [cityId], references: [id], onDelete: SetNull)
+  query     String   @db.VarChar(160)
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([cityId])
+}
