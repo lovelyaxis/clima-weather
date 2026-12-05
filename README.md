@@ -89,6 +89,8 @@ O `npm run setup`:
 6. popula cidades, praias, usuário demo, favoritos, alertas e histórico.
 
 > Se o `.env` tiver acabado de ser criado, confira a `DATABASE_URL` e rode `npm run setup` novamente.
+>
+> No Windows, pare a API antes de rodar o setup caso ela já esteja em execução: o `prisma generate` pode não conseguir substituir o engine DLL que está em uso.
 
 Depois acesse:
 
