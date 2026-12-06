@@ -4,9 +4,9 @@ import { useFavorites } from '../hooks/useFavorites.js'
 import { useToast } from '../hooks/useToast.js'
 
 const SIZES = {
-  sm: 'h-8 w-8 rounded-lg',
-  md: 'h-9 w-9 rounded-xl',
-  lg: 'h-11 w-11 rounded-xl',
+  sm: 'h-8 w-8',
+  md: 'h-9 w-9',
+  lg: 'h-11 w-11',
 }
 
 const ICON_SIZES = {
@@ -60,17 +60,18 @@ export default function FavoriteButton({
       onClick={handleClick}
       disabled={disabled}
       aria-pressed={active}
-      aria-busy={loading || undefined}
+      aria-busy={disabled || undefined}
       aria-label={label}
       title={label}
-      className={`grid shrink-0 place-items-center border shadow-sm backdrop-blur transition ${
+      className={`grid shrink-0 place-items-center rounded-full transition-colors duration-200 ${
         active
-          ? 'border-coral-200 bg-coral-50 text-coral-600 hover:bg-coral-100 dark:border-coral-400/30 dark:bg-coral-400/15 dark:text-coral-300 dark:hover:bg-coral-400/25'
-          : 'border-slate-200/80 bg-white/90 text-slate-400 hover:border-coral-200 hover:text-coral-500 dark:border-white/10 dark:bg-ink-950/70 dark:text-slate-500 dark:hover:border-coral-400/30 dark:hover:text-coral-300'
-      } ${SIZES[size]} ${disabled ? 'animate-pulse' : ''} ${className}`}
+          ? 'bg-brand-50 text-brand-600 hover:bg-brand-100 dark:bg-brand-400/15 dark:text-brand-200 dark:hover:bg-brand-400/25'
+          : 'text-ink-500 hover:bg-ink-100 hover:text-brand-600 dark:hover:bg-white/10 dark:hover:text-brand-200'
+      } ${SIZES[size]} ${disabled ? 'opacity-50' : ''} ${className}`}
     >
       <Heart
         className={`${ICON_SIZES[size]} ${active ? 'fill-current' : ''}`}
+        strokeWidth={1.8}
         aria-hidden="true"
       />
     </button>

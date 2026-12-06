@@ -178,16 +178,16 @@ export default function AlertFormModal({ alert = null, onClose, onSaved }) {
           ))}
         </Select>
 
-        <fieldset className="rounded-2xl border border-slate-200 p-4 dark:border-slate-700">
-          <legend className="px-1 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <fieldset className="rounded-2xl bg-white/60 p-5 dark:bg-white/[0.04]">
+          <legend className="px-1 text-[13px] font-medium text-ink-700 dark:text-ink-200">
             Condições do alerta
           </legend>
-          <p className="mt-1 text-[11px] leading-5 text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-[12px] leading-5 text-ink-500 dark:text-ink-300">
             Preencha pelo menos uma condição. O alerta dispara quando o valor
             previsto ou atual alcançar o limite.
           </p>
 
-          <div className="mt-3 grid gap-3 sm:grid-cols-3">
+          <div className="mt-4 grid gap-4 sm:grid-cols-3">
             <Input
               label="Chuva acima de (%)"
               type="number"

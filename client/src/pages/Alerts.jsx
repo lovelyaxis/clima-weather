@@ -34,12 +34,12 @@ function ActiveSwitch({ checked, onChange, busy, label }) {
       aria-label={label}
       onClick={onChange}
       disabled={busy}
-      className={`relative h-6 w-11 shrink-0 rounded-full transition ${
-        checked ? 'bg-brand-600 dark:bg-brand-500' : 'bg-slate-300 dark:bg-slate-700'
-      } ${busy ? 'animate-pulse' : ''}`}
+      className={`relative h-6 w-11 shrink-0 rounded-full transition-colors duration-200 ${
+        checked ? 'bg-brand-600 dark:bg-brand-500' : 'bg-ink-200 dark:bg-ink-700'
+      } ${busy ? 'opacity-50' : ''}`}
     >
       <span
-        className={`absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${
+        className={`absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white transition-transform duration-200 ${
           checked ? 'translate-x-5' : 'translate-x-0'
         }`}
         aria-hidden="true"
@@ -50,7 +50,7 @@ function ActiveSwitch({ checked, onChange, busy, label }) {
 
 function ThresholdChip({ children }) {
   return (
-    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-slate-600 dark:bg-white/5 dark:text-slate-300">
+    <span className="rounded-full bg-white/70 px-2.5 py-1 text-[10px] font-medium text-ink-600 dark:bg-white/[0.06] dark:text-ink-300">
       {children}
     </span>
   )
@@ -121,7 +121,7 @@ export default function Alerts() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="page-stack">
       <PageHeader
         eyebrow="Condições sob controle"
         title="Alertas"
@@ -133,32 +133,25 @@ export default function Alerts() {
         }
       />
 
-      <Card className="p-5">
-        <div className="flex items-start gap-3">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-400/10 dark:text-brand-300">
-            <BellRing className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <div>
-            <h2 className="text-sm font-bold text-ink-950 dark:text-white">
-              Como os alertas são avaliados
-            </h2>
-            <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
-              A chuva considera a maior probabilidade prevista para as próximas 24
-              horas. O vento e as ondas usam as condições atuais da cidade.
-            </p>
-          </div>
-        </div>
-        <div className="mt-4 grid gap-2.5 sm:grid-cols-3">
-          <div className="flex items-center gap-2 rounded-xl bg-sky-50 px-3 py-2.5 text-[11px] font-semibold text-sky-800 dark:bg-sky-400/10 dark:text-sky-200">
-            <CloudRain className="h-4 w-4" aria-hidden="true" />
+      <Card className="p-6 sm:p-8">
+        <h2 className="text-lg font-semibold text-ink-950 dark:text-white">
+          Como os alertas são avaliados
+        </h2>
+        <p className="mt-2 max-w-2xl text-[13px] leading-6 text-ink-500 dark:text-ink-300">
+          A chuva considera a maior probabilidade prevista para as próximas 24
+          horas. O vento e as ondas usam as condições atuais da cidade.
+        </p>
+        <div className="mt-5 grid gap-3 sm:grid-cols-3">
+          <div className="flex items-center gap-2 text-[12px] text-ink-600 dark:text-ink-300">
+            <CloudRain className="h-4 w-4 text-ink-500 dark:text-ink-300" strokeWidth={1.7} aria-hidden="true" />
             Chuva · próximas 24h
           </div>
-          <div className="flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2.5 text-[11px] font-semibold text-slate-700 dark:bg-white/[0.03] dark:text-slate-200">
-            <Wind className="h-4 w-4" aria-hidden="true" />
+          <div className="flex items-center gap-2 text-[12px] text-ink-600 dark:text-ink-300">
+            <Wind className="h-4 w-4 text-ink-500 dark:text-ink-300" strokeWidth={1.7} aria-hidden="true" />
             Vento · agora
           </div>
-          <div className="flex items-center gap-2 rounded-xl bg-brand-50 px-3 py-2.5 text-[11px] font-semibold text-brand-800 dark:bg-brand-400/10 dark:text-brand-200">
-            <Waves className="h-4 w-4" aria-hidden="true" />
+          <div className="flex items-center gap-2 text-[12px] text-ink-600 dark:text-ink-300">
+            <Waves className="h-4 w-4 text-ink-500 dark:text-ink-300" strokeWidth={1.7} aria-hidden="true" />
             Ondas · agora
           </div>
         </div>
@@ -166,9 +159,9 @@ export default function Alerts() {
 
       {loading ? (
         <div className="space-y-4" aria-hidden="true">
-          <Skeleton className="h-44 w-full rounded-2xl" />
-          <Skeleton className="h-44 w-full rounded-2xl" />
-          <Skeleton className="h-44 w-full rounded-2xl" />
+          <Skeleton className="h-48 w-full rounded-[22px]" />
+          <Skeleton className="h-48 w-full rounded-[22px]" />
+          <Skeleton className="h-48 w-full rounded-[22px]" />
         </div>
       ) : error ? (
         <ErrorState
@@ -188,41 +181,23 @@ export default function Alerts() {
           }
         />
       ) : (
-        <>
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-[11px] font-medium text-slate-400">
-              {list.length} {list.length === 1 ? 'alerta cadastrado' : 'alertas cadastrados'}
-              {triggeredCount > 0 ? ` · ${triggeredCount} disparado${triggeredCount === 1 ? '' : 's'}` : ''}
-            </p>
-          </div>
+        <div className="page-section">
+          <p className="text-[13px] text-ink-500 dark:text-ink-300">
+            {list.length} {list.length === 1 ? 'alerta cadastrado' : 'alertas cadastrados'}
+            {triggeredCount > 0 ? ` · ${triggeredCount} disparado${triggeredCount === 1 ? '' : 's'}` : ''}
+          </p>
 
           <div className="space-y-4">
             {list.map((alert) => (
-              <Card
-                key={alert.id}
-                className={`p-5 ${
-                  alert.triggered
-                    ? 'border-coral-200/80 dark:border-coral-400/25'
-                    : ''
-                }`}
-              >
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+              <Card key={alert.id} className="p-6">
+                <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span
-                        className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${
-                          alert.triggered
-                            ? 'bg-coral-50 text-coral-600 dark:bg-coral-400/10 dark:text-coral-300'
-                            : 'bg-brand-50 text-brand-700 dark:bg-brand-400/10 dark:text-brand-300'
-                        }`}
-                      >
-                        <BellRing className="h-4 w-4" aria-hidden="true" />
-                      </span>
+                    <div className="flex flex-wrap items-center gap-3">
                       <div className="min-w-0">
-                        <h2 className="truncate text-sm font-bold text-ink-950 dark:text-white">
+                        <h2 className="truncate text-lg font-semibold text-ink-950 dark:text-white">
                           {alert.name}
                         </h2>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        <p className="text-[12px] text-ink-500 dark:text-ink-300">
                           {alert.city.name}
                         </p>
                       </div>
@@ -231,7 +206,7 @@ export default function Alerts() {
                           Disparado
                         </Badge>
                       ) : alert.active ? (
-                        <Badge tone="success" dot>
+                        <Badge tone="brand" dot>
                           Monitorando
                         </Badge>
                       ) : (
@@ -239,7 +214,7 @@ export default function Alerts() {
                       )}
                     </div>
 
-                    <div className="mt-3 flex flex-wrap gap-1.5">
+                    <div className="mt-4 flex flex-wrap gap-1.5">
                       {alert.thresholds.rainProbability !== null ? (
                         <ThresholdChip>
                           Chuva ≥ {alert.thresholds.rainProbability}%
@@ -257,16 +232,17 @@ export default function Alerts() {
                       ) : null}
                     </div>
 
-                    <p className="mt-3 text-[11px] text-slate-500 dark:text-slate-400">
+                    <p className="mt-4 text-[12px] text-ink-500 dark:text-ink-300">
                       Agora: chuva {formatRain(alert.current.rainProbability)} · vento{' '}
                       {formatWind(alert.current.windSpeed, windUnit)} · ondas{' '}
                       {formatWave(alert.current.waveHeight)}
                     </p>
 
                     {alert.triggered ? (
-                      <div className="mt-3 flex flex-wrap items-center gap-1.5 rounded-xl border border-coral-200/70 bg-coral-50/70 px-3 py-2.5 dark:border-coral-400/20 dark:bg-coral-400/10">
+                      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl bg-white/60 px-3.5 py-3 dark:bg-white/[0.04]">
                         <CircleAlert
                           className="h-4 w-4 shrink-0 text-coral-600 dark:text-coral-300"
+                          strokeWidth={1.7}
                           aria-hidden="true"
                         />
                         {alert.matches.map((match) => {
@@ -286,7 +262,7 @@ export default function Alerts() {
                           return (
                             <span
                               key={match.type}
-                              className="text-[11px] font-semibold text-coral-800 dark:text-coral-200"
+                              className="text-[11px] font-medium text-coral-700 dark:text-coral-300"
                             >
                               {match.label}: {actual} ≥ {threshold}
                             </span>
@@ -294,24 +270,28 @@ export default function Alerts() {
                         })}
                       </div>
                     ) : alert.active ? (
-                      <p className="mt-3 flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
-                        <CircleCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                      <p className="mt-3 flex items-center gap-1.5 text-[12px] text-ink-500 dark:text-ink-300">
+                        <CircleCheck
+                          className="h-3.5 w-3.5 text-brand-600 dark:text-brand-300"
+                          strokeWidth={1.7}
+                          aria-hidden="true"
+                        />
                         Dentro dos limites definidos.
                       </p>
                     ) : (
-                      <p className="mt-3 text-[11px] font-medium text-slate-400">
+                      <p className="mt-3 text-[12px] text-ink-500 dark:text-ink-300">
                         Alerta pausado. Reative para voltar a monitorar.
                       </p>
                     )}
 
                     {alert.conditionsUnavailable ? (
-                      <p className="mt-2 text-[11px] text-amber-700 dark:text-amber-300">
+                      <p className="mt-2 text-[12px] text-coral-600 dark:text-coral-300">
                         Algumas condições estão indisponíveis agora; a avaliação pode estar incompleta.
                       </p>
                     ) : null}
                   </div>
 
-                  <div className="flex items-center gap-1.5 sm:shrink-0">
+                  <div className="flex items-center gap-1 sm:shrink-0">
                     <ActiveSwitch
                       checked={alert.active}
                       busy={busyId === alert.id}
@@ -321,27 +301,27 @@ export default function Alerts() {
                     <button
                       type="button"
                       onClick={() => openEdit(alert)}
-                      className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 transition hover:bg-brand-50 hover:text-brand-700 dark:hover:bg-brand-400/10 dark:hover:text-brand-300"
+                      className="grid h-8 w-8 place-items-center rounded-full text-ink-500 transition-colors hover:bg-white/70 hover:text-ink-700 dark:hover:bg-white/10 dark:hover:text-ink-100"
                       aria-label={`Editar ${alert.name}`}
                       title="Editar"
                     >
-                      <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                      <Pencil className="h-3.5 w-3.5" strokeWidth={1.7} aria-hidden="true" />
                     </button>
                     <button
                       type="button"
                       onClick={() => setDeleting(alert)}
-                      className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 transition hover:bg-coral-50 hover:text-coral-700 dark:hover:bg-coral-400/10 dark:hover:text-coral-300"
+                      className="grid h-8 w-8 place-items-center rounded-full text-ink-500 transition-colors hover:bg-coral-50 hover:text-coral-600 dark:hover:bg-coral-400/10 dark:hover:text-coral-300"
                       aria-label={`Excluir ${alert.name}`}
                       title="Excluir"
                     >
-                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      <Trash2 className="h-3.5 w-3.5" strokeWidth={1.7} aria-hidden="true" />
                     </button>
                   </div>
                 </div>
               </Card>
             ))}
           </div>
-        </>
+        </div>
       )}
 
       {formOpen ? (

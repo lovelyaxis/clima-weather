@@ -95,7 +95,7 @@ export default function Modal({
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
       <div
-        className="fixed inset-0 animate-fade-in bg-ink-950/65 backdrop-blur-sm"
+        className="fixed inset-0 animate-fade-in bg-black/30 backdrop-blur-sm"
         aria-hidden="true"
         onMouseDown={onClose}
       />
@@ -106,17 +106,17 @@ export default function Modal({
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
-        className={`relative z-10 flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-slate-200/80 bg-white shadow-2xl animate-scale-in dark:border-white/10 dark:bg-ink-950 sm:rounded-3xl ${SIZES[size]}`}
+        className={`relative z-10 flex max-h-[92dvh] w-full animate-scale-in flex-col overflow-hidden rounded-t-[24px] bg-white shadow-[0_20px_60px_rgba(0,0,0,0.16)] sm:rounded-[24px] dark:bg-surface-dark ${SIZES[size]}`}
       >
-        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-slate-100 px-5 py-4 dark:border-white/5 sm:px-6 sm:py-5">
+        <div className="flex shrink-0 items-start justify-between gap-4 px-6 pb-4 pt-6">
           <div className="min-w-0">
-            <h2 id={titleId} className="text-lg font-bold text-ink-950 dark:text-white">
+            <h2 id={titleId} className="text-xl font-semibold text-ink-950 dark:text-white">
               {title}
             </h2>
             {description ? (
               <p
                 id={descriptionId}
-                className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400"
+                className="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-300"
               >
                 {description}
               </p>
@@ -125,17 +125,17 @@ export default function Modal({
           <button
             type="button"
             onClick={onClose}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-white/10 dark:hover:text-slate-200"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-ink-500 transition-colors hover:bg-ink-100 hover:text-ink-700 dark:hover:bg-white/10 dark:hover:text-ink-100"
             aria-label="Fechar modal"
           >
-            <X className="h-5 w-5" aria-hidden="true" />
+            <X className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
           </button>
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-6">{children}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 py-2">{children}</div>
 
         {footer ? (
-          <div className="shrink-0 border-t border-slate-100 bg-slate-50/60 px-5 py-4 dark:border-white/5 dark:bg-white/[0.02] sm:px-6">
+          <div className="shrink-0 border-t border-line/60 px-6 py-4 dark:border-white/10">
             {footer}
           </div>
         ) : null}

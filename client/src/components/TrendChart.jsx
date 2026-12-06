@@ -1,5 +1,3 @@
-import { useId } from 'react'
-
 const WIDTH = 720
 const HEIGHT = 230
 const PADDING = { top: 24, right: 18, bottom: 34, left: 44 }
@@ -13,7 +11,6 @@ export default function TrendChart({
   color = 'var(--color-brand-500)',
   className = '',
 }) {
-  const gradientId = useId().replace(/:/g, '')
   const validPoints = points.filter(
     (point) =>
       point.value !== null &&
@@ -25,7 +22,7 @@ export default function TrendChart({
   if (validPoints.length === 0) {
     return (
       <div
-        className={`rounded-xl border border-dashed border-slate-200 px-4 py-8 text-center text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400 ${className}`}
+        className={`rounded-2xl bg-white/60 px-4 py-8 text-center text-xs text-ink-500 dark:bg-white/[0.04] dark:text-ink-300 ${className}`}
       >
         Sem dados suficientes para desenhar o gráfico.
       </div>
@@ -58,27 +55,18 @@ export default function TrendChart({
         `${index === 0 ? 'M' : 'L'} ${xFor(index).toFixed(2)} ${yFor(point.value).toFixed(2)}`,
     )
     .join(' ')
-  const areaPath = `${linePath} L ${xFor(validPoints.length - 1).toFixed(2)} ${
-    PADDING.top + innerHeight
-  } L ${xFor(0).toFixed(2)} ${PADDING.top + innerHeight} Z`
   const labelEvery = Math.max(1, Math.ceil(validPoints.length / 8))
 
   return (
     <div className={className}>
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-3">
-          <p className="text-xs font-bold text-ink-950 dark:text-white">{title}</p>
+          <p className="text-sm font-medium text-ink-950 dark:text-white">{title}</p>
           {showSecondary ? (
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-medium text-slate-400">
-              <span
-                className="h-2 w-2 rounded-sm bg-sky-400/40"
-                aria-hidden="true"
-              />
-              barras: chuva
-            </span>
+            <span className="text-[10px] text-ink-500 dark:text-ink-300">barras: chuva</span>
           ) : null}
         </div>
-        <p className="text-[11px] text-slate-400">
+        <p className="text-[11px] text-ink-500 dark:text-ink-300">
           Máx. {formatValue(max)} · Mín. {formatValue(min)}
         </p>
       </div>
@@ -90,13 +78,6 @@ export default function TrendChart({
           role="img"
           aria-label={`${title}: máxima de ${formatValue(max)} e mínima de ${formatValue(min)}`}
         >
-          <defs>
-            <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stopColor={color} stopOpacity="0.28" />
-              <stop offset="100%" stopColor={color} stopOpacity="0" />
-            </linearGradient>
-          </defs>
-
           {[0, 1, 2, 3].map((index) => {
             const y = PADDING.top + (innerHeight / 3) * index
             return (
@@ -107,8 +88,7 @@ export default function TrendChart({
                 y1={y}
                 y2={y}
                 stroke="currentColor"
-                className="text-slate-200 dark:text-white/10"
-                strokeDasharray="4 6"
+                className="text-ink-100 dark:text-white/10"
               />
             )
           })}
@@ -126,20 +106,20 @@ export default function TrendChart({
                     y={PADDING.top + innerHeight - height}
                     width="8"
                     height={height}
-                    rx="3"
-                    fill="var(--color-sky-400)"
-                    opacity="0.28"
+                    rx="2"
+                    fill="currentColor"
+                    className="text-ink-300 dark:text-ink-600"
+                    opacity="0.35"
                   />
                 )
               })
             : null}
 
-          <path d={areaPath} fill={`url(#${gradientId})`} />
           <path
             d={linePath}
             fill="none"
             stroke={color}
-            strokeWidth="3"
+            strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -149,9 +129,8 @@ export default function TrendChart({
               key={`point-${index}`}
               cx={xFor(index)}
               cy={yFor(point.value)}
-              r="3"
+              r="2.5"
               fill={color}
-              className="opacity-80"
             >
               <title>{`${point.label}: ${formatValue(point.value)}`}</title>
             </circle>
@@ -164,7 +143,7 @@ export default function TrendChart({
                 x={xFor(index)}
                 y={HEIGHT - 10}
                 textAnchor="middle"
-                className="fill-slate-400 text-[10px]"
+                className="fill-ink-400 text-[10px]"
               >
                 {point.label}
               </text>

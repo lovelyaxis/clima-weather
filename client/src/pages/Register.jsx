@@ -55,12 +55,12 @@ export default function Register() {
 
   return (
     <div className="card p-6 sm:p-8">
-      <div className="mb-7">
+      <div className="mb-8">
         <p className="eyebrow">Comece agora</p>
-        <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-ink-950 dark:text-white">
+        <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-ink-950 dark:text-white">
           Crie sua conta
         </h2>
-        <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
+        <p className="mt-3 text-[15px] leading-6 text-ink-500 dark:text-ink-300">
           Um espaço para acompanhar o tempo, o mar e criar alertas do seu jeito.
         </p>
       </div>
@@ -122,19 +122,20 @@ export default function Register() {
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
+      <p className="mt-7 text-center text-[13px] text-ink-500 dark:text-ink-300">
         Já tem uma conta?{' '}
         <Link
           to="/login"
-          className="font-bold text-brand-700 underline-offset-4 hover:underline dark:text-brand-300"
+          className="font-medium text-brand-600 underline-offset-4 hover:underline dark:text-brand-300"
         >
           Entrar
         </Link>
       </p>
 
-      <div className="mt-6 flex items-start gap-2.5 rounded-xl bg-slate-50 p-3.5 text-[11px] leading-5 text-slate-500 dark:bg-white/[0.03] dark:text-slate-400">
+      <div className="mt-7 flex items-start gap-2.5 rounded-2xl bg-white/70 p-4 text-[11px] leading-5 text-ink-500 dark:bg-white/[0.04] dark:text-ink-300">
         <ShieldCheck
-          className="mt-0.5 h-4 w-4 shrink-0 text-brand-600 dark:text-brand-400"
+          className="mt-0.5 h-4 w-4 shrink-0 text-ink-500 dark:text-ink-300"
+          strokeWidth={1.7}
           aria-hidden="true"
         />
         <p>

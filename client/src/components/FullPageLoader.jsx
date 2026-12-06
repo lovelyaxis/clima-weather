@@ -9,8 +9,12 @@ export default function FullPageLoader({ label = 'Carregando...' }) {
       aria-live="polite"
     >
       <Logo />
-      <div className="flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
-        <LoaderCircle className="h-4 w-4 animate-spin text-brand-600 dark:text-brand-400" aria-hidden="true" />
+      <div className="flex items-center gap-2 text-sm text-ink-500 dark:text-ink-300">
+        <LoaderCircle
+          className="h-4 w-4 animate-spin text-brand-600 dark:text-brand-300"
+          strokeWidth={1.8}
+          aria-hidden="true"
+        />
         {label}
       </div>
     </div>

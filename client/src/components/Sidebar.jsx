@@ -28,7 +28,7 @@ export default function Sidebar({ open, onClose }) {
   return (
     <>
       <div
-        className={`fixed inset-0 z-40 bg-ink-950/60 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
+        className={`fixed inset-0 z-40 bg-black/20 backdrop-blur-sm transition-opacity duration-200 lg:hidden ${
           open ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
         onClick={onClose}
@@ -38,84 +38,82 @@ export default function Sidebar({ open, onClose }) {
       <aside
         id="app-sidebar"
         aria-label="Navegação principal"
-        className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col overflow-hidden border-r border-white/5 bg-ink-950 text-slate-300 transition-transform duration-300 ease-out lg:z-30 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-black/5 bg-white/85 backdrop-blur-xl transition-transform duration-200 ease-out lg:z-30 lg:translate-x-0 dark:border-white/10 dark:bg-black/80 ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(circle_at_20%_0%,rgba(23,175,159,0.2),transparent_65%)]"
-          aria-hidden="true"
-        />
-
-        <div className="relative flex h-20 shrink-0 items-center justify-between px-5">
-          <Logo inverted />
+        <div className="flex h-16 shrink-0 items-center justify-between px-5">
+          <Logo />
           <button
             type="button"
             onClick={onClose}
-            className="grid h-9 w-9 place-items-center rounded-xl text-slate-400 transition hover:bg-white/10 hover:text-white lg:hidden"
+            className="grid h-9 w-9 place-items-center rounded-full text-ink-500 transition-colors hover:bg-ink-100 hover:text-ink-950 lg:hidden dark:text-ink-300 dark:hover:bg-white/10 dark:hover:text-white"
             aria-label="Fechar menu"
           >
-            <X className="h-5 w-5" aria-hidden="true" />
+            <X className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
           </button>
         </div>
 
-        <nav className="relative flex-1 space-y-1 overflow-y-auto px-3 py-4" aria-label="Menu principal">
-          <p className="mb-3 px-3.5 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
+        <nav className="flex-1 overflow-y-auto px-3 py-5" aria-label="Menu principal">
+          <p className="mb-2 px-3 text-[10px] font-medium uppercase tracking-[0.14em] text-ink-500 dark:text-ink-300">
             Navegação
           </p>
-          {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={end}
-              onClick={onClose}
-              className={({ isActive }) =>
-                `group relative flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
-                  isActive
-                    ? 'bg-white/[0.08] text-white shadow-inner'
-                    : 'text-slate-400 hover:bg-white/[0.05] hover:text-slate-100'
-                }`
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  {isActive ? (
-                    <span
-                      className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-full bg-brand-300"
+          <div className="space-y-1">
+            {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={end}
+                onClick={onClose}
+                className={({ isActive }) =>
+                  `group flex items-center gap-3 rounded-full px-3.5 py-2.5 text-[13px] font-medium transition-colors duration-200 ${
+                    isActive
+                      ? 'bg-surface text-ink-950 dark:bg-white/10 dark:text-white'
+                      : 'text-ink-500 hover:bg-ink-50 hover:text-ink-950 dark:text-ink-300 dark:hover:bg-white/[0.06] dark:hover:text-white'
+                  }`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <Icon
+                      className={`h-[18px] w-[18px] transition-colors ${
+                        isActive
+                          ? 'text-brand-600 dark:text-brand-300'
+                          : 'text-ink-500 group-hover:text-ink-600 dark:text-ink-300 dark:group-hover:text-ink-200'
+                      }`}
+                      strokeWidth={1.7}
                       aria-hidden="true"
                     />
-                  ) : null}
-                  <Icon
-                    className={`h-[18px] w-[18px] transition ${
-                      isActive ? 'text-brand-300' : 'text-slate-500 group-hover:text-slate-300'
-                    }`}
-                    aria-hidden="true"
-                  />
-                  {label}
-                </>
-              )}
-            </NavLink>
-          ))}
+                    {label}
+                  </>
+                )}
+              </NavLink>
+            ))}
+          </div>
         </nav>
 
-        <div className="relative shrink-0 border-t border-white/5 p-4">
-          <div className="mb-3 flex items-center gap-3 rounded-2xl bg-white/[0.04] p-3">
+        <div className="shrink-0 p-4">
+          <div className="flex items-center gap-3 rounded-2xl bg-surface px-3 py-3 dark:bg-white/[0.06]">
             <Avatar name={user?.name} size="md" />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-bold text-white">{user?.name}</p>
-              <p className="truncate text-[11px] text-slate-400">{user?.email}</p>
+              <p className="truncate text-[13px] font-medium text-ink-950 dark:text-white">
+                {user?.name}
+              </p>
+              <p className="truncate text-[11px] text-ink-500 dark:text-ink-300">
+                {user?.email}
+              </p>
             </div>
             <button
               type="button"
               onClick={logout}
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-slate-400 transition hover:bg-white/10 hover:text-coral-300"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-ink-500 transition-colors hover:bg-white hover:text-coral-600 dark:hover:bg-white/10 dark:hover:text-coral-300"
               aria-label="Sair da conta"
               title="Sair"
             >
-              <LogOut className="h-4 w-4" aria-hidden="true" />
+              <LogOut className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
             </button>
           </div>
-          <p className="px-1 text-[10px] font-medium tracking-wide text-slate-600">
+          <p className="mt-3 px-1 text-[10px] text-ink-500 dark:text-ink-300">
             Litoral Norte Weather · clima e mar
           </p>
         </div>

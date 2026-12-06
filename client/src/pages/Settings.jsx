@@ -34,13 +34,15 @@ import { api } from '../services/api.js'
 
 function SectionTitle({ icon: Icon, title, description }) {
   return (
-    <div className="mb-5 flex items-start gap-3">
-      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-400/10 dark:text-brand-300">
-        <Icon className="h-4 w-4" aria-hidden="true" />
-      </span>
+    <div className="mb-6 flex items-start gap-3">
+      <Icon
+        className="mt-0.5 h-5 w-5 shrink-0 text-ink-500 dark:text-ink-300"
+        strokeWidth={1.6}
+        aria-hidden="true"
+      />
       <div>
-        <h2 className="text-sm font-bold text-ink-950 dark:text-white">{title}</h2>
-        <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">
+        <h2 className="text-lg font-semibold text-ink-950 dark:text-white">{title}</h2>
+        <p className="mt-1 text-[13px] leading-5 text-ink-500 dark:text-ink-300">
           {description}
         </p>
       </div>
@@ -212,29 +214,29 @@ export default function Settings() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="page-stack">
       <PageHeader
         eyebrow="Conta e preferências"
         title="Configurações"
         description="Atualize seus dados, escolha as unidades e gerencie o histórico e a segurança da conta."
       />
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="space-y-6">
-          <Card className="p-5 sm:p-6">
+      <div className="grid min-w-0 gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="min-w-0 space-y-8">
+          <Card className="p-6 sm:p-8">
             <SectionTitle
               icon={User}
               title="Perfil"
               description="Seu nome aparece no painel e nos alertas."
             />
 
-            <div className="mb-6 flex items-center gap-4 rounded-xl bg-slate-50 p-4 dark:bg-white/[0.03]">
+            <div className="mb-6 flex items-center gap-4 rounded-2xl bg-white/60 p-5 dark:bg-white/[0.04]">
               <Avatar name={user?.name} size="lg" />
               <div className="min-w-0">
-                <p className="truncate text-sm font-bold text-ink-950 dark:text-white">
+                <p className="truncate text-[15px] font-medium text-ink-950 dark:text-white">
                   {user?.name}
                 </p>
-                <p className="truncate text-xs text-slate-500 dark:text-slate-400">
+                <p className="truncate text-[12px] text-ink-500 dark:text-ink-300">
                   Conta criada em {formatDateTime(user?.createdAt)}
                 </p>
               </div>
@@ -274,7 +276,7 @@ export default function Settings() {
             </form>
           </Card>
 
-          <Card className="p-5 sm:p-6">
+          <Card className="p-6 sm:p-8">
             <SectionTitle
               icon={ShieldCheck}
               title="Segurança"
@@ -327,8 +329,8 @@ export default function Settings() {
             </form>
           </Card>
 
-          <Card className="p-5 sm:p-6">
-            <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
+          <Card className="p-6 sm:p-8">
+            <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
               <SectionTitle
                 icon={History}
                 title="Histórico de buscas"
@@ -352,39 +354,41 @@ export default function Settings() {
                 <Skeleton className="h-10 w-full" />
               </div>
             ) : history.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-slate-200 px-4 py-6 text-center text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
+              <p className="rounded-2xl bg-white/60 px-4 py-8 text-center text-[13px] text-ink-500 dark:bg-white/[0.04] dark:text-ink-300">
                 Nenhuma busca registrada ainda. Abra uma cidade ou praia para começar.
               </p>
             ) : (
-              <ul className="divide-y divide-slate-100 dark:divide-white/5">
+              <ul className="space-y-1">
                 {history.map((entry) => (
                   <li key={entry.id}>
                     {entry.city ? (
                       <Link
                         to={`/cidades/${entry.city.slug}`}
-                        className="flex items-center gap-3 rounded-xl px-1 py-2.5 transition hover:bg-slate-50 dark:hover:bg-white/[0.03]"
+                        className="flex items-center gap-3 rounded-full px-3 py-2.5 transition-colors hover:bg-white/60 dark:hover:bg-white/[0.05]"
                       >
                         <History
-                          className="h-4 w-4 shrink-0 text-slate-400"
+                          className="h-4 w-4 shrink-0 text-ink-500 dark:text-ink-300"
+                          strokeWidth={1.7}
                           aria-hidden="true"
                         />
-                        <span className="min-w-0 flex-1 truncate text-sm font-semibold text-ink-900 dark:text-slate-100">
+                        <span className="min-w-0 flex-1 truncate text-[14px] text-ink-900 dark:text-ink-100">
                           {entry.city.name}
                         </span>
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[11px] text-ink-500 dark:text-ink-300">
                           {formatDateTime(entry.createdAt)}
                         </span>
                       </Link>
                     ) : (
-                      <div className="flex items-center gap-3 px-1 py-2.5">
+                      <div className="flex items-center gap-3 px-3 py-2.5">
                         <History
-                          className="h-4 w-4 shrink-0 text-slate-400"
+                          className="h-4 w-4 shrink-0 text-ink-500 dark:text-ink-300"
+                          strokeWidth={1.7}
                           aria-hidden="true"
                         />
-                        <span className="min-w-0 flex-1 truncate text-sm font-semibold text-ink-900 dark:text-slate-100">
+                        <span className="min-w-0 flex-1 truncate text-[14px] text-ink-900 dark:text-ink-100">
                           {entry.query}
                         </span>
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[11px] text-ink-500 dark:text-ink-300">
                           {formatDateTime(entry.createdAt)}
                         </span>
                       </div>
@@ -396,17 +400,21 @@ export default function Settings() {
           </Card>
         </div>
 
-        <aside className="space-y-6">
-          <Card className="p-5">
+        <aside className="min-w-0 space-y-8">
+          <Card className="p-6">
             <div className="flex items-center gap-2">
-              <Thermometer className="h-4 w-4 text-brand-600 dark:text-brand-300" aria-hidden="true" />
-              <h2 className="text-sm font-bold text-ink-950 dark:text-white">Unidades</h2>
+              <Thermometer
+                className="h-5 w-5 text-ink-500 dark:text-ink-300"
+                strokeWidth={1.6}
+                aria-hidden="true"
+              />
+              <h2 className="text-lg font-semibold text-ink-950 dark:text-white">Unidades</h2>
             </div>
-            <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-[13px] leading-5 text-ink-500 dark:text-ink-300">
               As preferências ficam salvas na sua conta.
             </p>
 
-            <form onSubmit={handleUnitsSubmit} className="mt-4 space-y-3">
+            <form onSubmit={handleUnitsSubmit} className="mt-5 space-y-4">
               <Select
                 label="Temperatura"
                 value={units.temperatureUnit}
@@ -451,47 +459,47 @@ export default function Settings() {
             </form>
           </Card>
 
-          <Card className="p-5">
-            <h2 className="text-sm font-bold text-ink-950 dark:text-white">Aparência</h2>
-            <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
+          <Card className="p-6">
+            <h2 className="text-lg font-semibold text-ink-950 dark:text-white">Aparência</h2>
+            <p className="mt-1 text-[13px] leading-5 text-ink-500 dark:text-ink-300">
               O tema fica salvo neste navegador.
             </p>
 
-            <div className="mt-4 grid grid-cols-2 gap-2" role="group" aria-label="Tema da interface">
+            <div className="mt-5 grid grid-cols-2 gap-2" role="group" aria-label="Tema da interface">
               <button
                 type="button"
                 onClick={() => setTheme('light')}
                 aria-pressed={theme === 'light'}
-                className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-3 text-xs font-bold transition ${
+                className={`flex items-center justify-center gap-2 rounded-2xl px-3 py-3 text-[12px] font-medium transition-colors duration-200 ${
                   theme === 'light'
-                    ? 'border-brand-500 bg-brand-50 text-brand-800 dark:border-brand-400 dark:bg-brand-400/10 dark:text-brand-300'
-                    : 'border-slate-200 text-slate-500 hover:border-slate-300 dark:border-slate-700 dark:text-slate-400'
+                    ? 'bg-brand-50 text-brand-700 dark:bg-brand-400/15 dark:text-brand-200'
+                    : 'bg-white/60 text-ink-500 hover:bg-white dark:bg-white/[0.04] dark:text-ink-300 dark:hover:bg-white/[0.08]'
                 }`}
               >
-                <Sun className="h-4 w-4" aria-hidden="true" />
+                <Sun className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
                 Claro
               </button>
               <button
                 type="button"
                 onClick={() => setTheme('dark')}
                 aria-pressed={theme === 'dark'}
-                className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-3 text-xs font-bold transition ${
+                className={`flex items-center justify-center gap-2 rounded-2xl px-3 py-3 text-[12px] font-medium transition-colors duration-200 ${
                   theme === 'dark'
-                    ? 'border-brand-500 bg-brand-50 text-brand-800 dark:border-brand-400 dark:bg-brand-400/10 dark:text-brand-300'
-                    : 'border-slate-200 text-slate-500 hover:border-slate-300 dark:border-slate-700 dark:text-slate-400'
+                    ? 'bg-brand-50 text-brand-700 dark:bg-brand-400/15 dark:text-brand-200'
+                    : 'bg-white/60 text-ink-500 hover:bg-white dark:bg-white/[0.04] dark:text-ink-300 dark:hover:bg-white/[0.08]'
                 }`}
               >
-                <Moon className="h-4 w-4" aria-hidden="true" />
+                <Moon className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
                 Escuro
               </button>
             </div>
           </Card>
 
-          <Card className="p-5">
-            <h2 className="text-sm font-bold text-ink-950 dark:text-white">Sessão</h2>
-            <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
+          <Card className="p-6">
+            <h2 className="text-lg font-semibold text-ink-950 dark:text-white">Sessão</h2>
+            <p className="mt-1 text-[13px] leading-5 text-ink-500 dark:text-ink-300">
               Você está conectado como{' '}
-              <strong className="font-semibold text-slate-700 dark:text-slate-200">
+              <strong className="font-medium text-ink-700 dark:text-ink-100">
                 {user?.email}
               </strong>
               .
@@ -502,28 +510,44 @@ export default function Settings() {
               icon={LogOut}
               onClick={handleLogout}
               fullWidth
-              className="mt-4"
+              className="mt-5"
             >
               Sair da conta
             </Button>
           </Card>
 
-          <Card className="p-5">
+          <Card className="p-6">
             <div className="flex items-center gap-2">
-              <CloudSun className="h-4 w-4 text-brand-600 dark:text-brand-300" aria-hidden="true" />
-              <h2 className="text-sm font-bold text-ink-950 dark:text-white">Sobre os dados</h2>
+              <CloudSun
+                className="h-5 w-5 text-ink-500 dark:text-ink-300"
+                strokeWidth={1.6}
+                aria-hidden="true"
+              />
+              <h2 className="text-lg font-semibold text-ink-950 dark:text-white">Sobre os dados</h2>
             </div>
-            <ul className="mt-3 space-y-2.5 text-[11px] leading-5 text-slate-500 dark:text-slate-400">
+            <ul className="mt-4 space-y-3 text-[12px] leading-5 text-ink-500 dark:text-ink-300">
               <li className="flex items-start gap-2">
-                <Waves className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-500" aria-hidden="true" />
+                <Waves
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-500 dark:text-ink-300"
+                  strokeWidth={1.7}
+                  aria-hidden="true"
+                />
                 Clima e mar vêm da Open-Meteo, com cache de 10 minutos no servidor.
               </li>
               <li className="flex items-start gap-2">
-                <Sun className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500" aria-hidden="true" />
+                <Sun
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-500 dark:text-ink-300"
+                  strokeWidth={1.7}
+                  aria-hidden="true"
+                />
                 As classificações de banho, surf e barco são orientativas.
               </li>
               <li className="flex items-start gap-2">
-                <Waves className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+                <Waves
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-500 dark:text-ink-300"
+                  strokeWidth={1.7}
+                  aria-hidden="true"
+                />
                 A tábua de marés não está disponível na fonte atual.
               </li>
             </ul>

@@ -5,19 +5,18 @@ import { ToastContext } from './toast-context.js'
 const TOAST_TYPES = {
   success: {
     icon: CircleCheck,
-    iconClass: 'text-emerald-600 dark:text-emerald-400',
-    container:
-      'border-emerald-200/80 bg-white dark:border-emerald-400/20 dark:bg-ink-950',
+    iconClass: 'text-brand-600 dark:text-brand-300',
+    container: 'bg-white dark:bg-surface-dark',
   },
   error: {
     icon: CircleAlert,
-    iconClass: 'text-coral-600 dark:text-coral-400',
-    container: 'border-coral-200/80 bg-white dark:border-coral-400/25 dark:bg-ink-950',
+    iconClass: 'text-coral-600 dark:text-coral-300',
+    container: 'bg-white dark:bg-surface-dark',
   },
   info: {
     icon: Info,
-    iconClass: 'text-sky-600 dark:text-sky-400',
-    container: 'border-sky-200/80 bg-white dark:border-sky-400/20 dark:bg-ink-950',
+    iconClass: 'text-ink-500 dark:text-ink-300',
+    container: 'bg-white dark:bg-surface-dark',
   },
 }
 
@@ -36,19 +35,23 @@ function ToastViewport({ toasts, onDismiss }) {
           <div
             key={toast.id}
             role={toast.type === 'error' ? 'alert' : 'status'}
-            className={`pointer-events-auto flex animate-fade-up items-start gap-3 rounded-2xl border p-4 shadow-lift ${config.container}`}
+            className={`pointer-events-auto flex animate-fade-up items-start gap-3 rounded-2xl p-4 shadow-[0_10px_35px_rgba(0,0,0,0.12)] ${config.container}`}
           >
-            <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${config.iconClass}`} aria-hidden="true" />
-            <p className="flex-1 text-sm font-medium leading-6 text-ink-900 dark:text-slate-100">
+            <Icon
+              className={`mt-0.5 h-5 w-5 shrink-0 ${config.iconClass}`}
+              strokeWidth={1.7}
+              aria-hidden="true"
+            />
+            <p className="flex-1 text-[13px] font-medium leading-6 text-ink-900 dark:text-ink-100">
               {toast.message}
             </p>
             <button
               type="button"
               onClick={() => onDismiss(toast.id)}
-              className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-white/5 dark:hover:text-slate-200"
+              className="rounded-full p-1 text-ink-500 transition-colors hover:bg-ink-100 hover:text-ink-700 dark:hover:bg-white/10 dark:hover:text-ink-100"
               aria-label="Fechar notificação"
             >
-              <X className="h-4 w-4" aria-hidden="true" />
+              <X className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
             </button>
           </div>
         )

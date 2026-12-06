@@ -1,4 +1,4 @@
-import { Compass, Heart, MapPin, Plus, Search, Waves } from 'lucide-react'
+import { Heart, Search } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Button from '../components/Button.jsx'
@@ -56,116 +56,110 @@ export default function Favorites() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="page-stack">
       <PageHeader
         eyebrow="Acompanhe de perto"
         title="Favoritos"
         description="Cidades e praias que você escolheu acompanhar. Remova quando quiser ou adicione novos lugares pelas telas de exploração."
         actions={
           <>
-            <Button as={Link} to="/cidades" variant="secondary" icon={MapPin}>
+            <Button as={Link} to="/cidades" variant="secondary">
               Cidades
             </Button>
-            <Button as={Link} to="/praias" icon={Waves}>
+            <Button as={Link} to="/praias">
               Praias
             </Button>
           </>
         }
       />
 
-      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar favoritos">
-        {FILTERS.map((item) => (
-          <button
-            key={item.value}
-            type="button"
-            onClick={() => setFilter(item.value)}
-            aria-pressed={filter === item.value}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
-              filter === item.value
-                ? 'bg-brand-600 text-white shadow-sm dark:bg-brand-500 dark:text-ink-950'
-                : 'border border-slate-200 bg-white text-slate-500 hover:border-brand-300 hover:text-brand-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-brand-500/40 dark:hover:text-brand-300'
-            }`}
-          >
-            {item.label}
-            <span
-              className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] ${
+      <div className="page-section">
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar favoritos">
+          {FILTERS.map((item) => (
+            <button
+              key={item.value}
+              type="button"
+              onClick={() => setFilter(item.value)}
+              aria-pressed={filter === item.value}
+              className={`rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors duration-200 ${
                 filter === item.value
-                  ? 'bg-white/20 text-white dark:bg-ink-950/15 dark:text-ink-950'
-                  : 'bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-400'
+                  ? 'bg-brand-600 text-white'
+                  : 'bg-white text-ink-600 hover:bg-ink-100 dark:bg-white/[0.06] dark:text-ink-300 dark:hover:bg-white/10'
               }`}
             >
-              {counts[item.value]}
-            </span>
-          </button>
-        ))}
-        <span className="ml-auto text-[11px] font-medium text-slate-400">
-          {pluralize(filtered.length, 'item exibido', 'itens exibidos')}
-        </span>
-      </div>
+              {item.label}
+              <span
+                className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] ${
+                  filter === item.value
+                    ? 'bg-white/20 text-white'
+                    : 'bg-ink-100 text-ink-500 dark:bg-white/10 dark:text-ink-300'
+                }`}
+              >
+                {counts[item.value]}
+              </span>
+            </button>
+          ))}
+          <span className="ml-auto text-[12px] text-ink-500 dark:text-ink-300">
+            {pluralize(filtered.length, 'item exibido', 'itens exibidos')}
+          </span>
+        </div>
 
-      {loading ? (
-        <CardsSkeleton count={4} />
-      ) : error ? (
-        <ErrorState
-          title="Não foi possível carregar os favoritos"
-          message={error.message}
-          onRetry={reload}
-        />
-      ) : all.length === 0 ? (
-        <EmptyState
-          icon={Heart}
-          title="Nenhum favorito ainda"
-          description="Salve cidades e praias para acompanhar o clima e o mar em um só lugar."
-          action={
-            <div className="flex flex-wrap justify-center gap-2">
-              <Button as={Link} to="/cidades" size="sm" icon={MapPin}>
-                Explorar cidades
-              </Button>
+        {loading ? (
+          <CardsSkeleton count={4} />
+        ) : error ? (
+          <ErrorState
+            title="Não foi possível carregar os favoritos"
+            message={error.message}
+            onRetry={reload}
+          />
+        ) : all.length === 0 ? (
+          <EmptyState
+            icon={Heart}
+            title="Nenhum favorito ainda"
+            description="Salve cidades e praias para acompanhar o clima e o mar em um só lugar."
+            action={
+              <div className="flex flex-wrap justify-center gap-3">
+                <Button as={Link} to="/cidades" size="sm">
+                  Explorar cidades
+                </Button>
+                <Button as={Link} to="/praias" variant="secondary" size="sm">
+                  Explorar praias
+                </Button>
+              </div>
+            }
+          />
+        ) : filtered.length === 0 ? (
+          <EmptyState
+            icon={Search}
+            title="Nada neste filtro"
+            description="Você ainda não tem favoritos deste tipo. Explore e adicione os primeiros."
+            action={
               <Button
                 as={Link}
-                to="/praias"
-                variant="secondary"
+                to={filter === 'city' ? '/cidades' : '/praias'}
                 size="sm"
-                icon={Waves}
               >
-                Explorar praias
+                {filter === 'city' ? 'Adicionar cidade' : 'Adicionar praia'}
               </Button>
-            </div>
-          }
-        />
-      ) : filtered.length === 0 ? (
-        <EmptyState
-          icon={Search}
-          title="Nada neste filtro"
-          description="Você ainda não tem favoritos deste tipo. Explore e adicione os primeiros."
-          action={
-            <Button
-              as={Link}
-              to={filter === 'city' ? '/cidades' : '/praias'}
-              size="sm"
-              icon={Plus}
-            >
-              {filter === 'city' ? 'Adicionar cidade' : 'Adicionar praia'}
-            </Button>
-          }
-        />
-      ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {filtered.map((favorite) => (
-            <FavoriteCard
-              key={favorite.id}
-              favorite={favorite}
-              onRemove={() => setRemoving(favorite)}
-              removing={removingLoading && removing?.id === favorite.id}
-            />
-          ))}
-        </div>
-      )}
-
-      <div className="flex items-center gap-2 text-[11px] text-slate-400">
-        <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-        Dica: use o coração nas telas de cidades e praias para adicionar novos favoritos.
+            }
+          />
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {filtered.map((favorite) => (
+              <FavoriteCard
+                key={favorite.id}
+                favorite={favorite}
+                onRemove={() => setRemoving(favorite)}
+                removing={removingLoading && removing?.id === favorite.id}
+              />
+            ))}
+          </div>
+        )}
       </div>
+
+      <p className="text-[12px] text-ink-500 dark:text-ink-300">
+        Dica: use o coração nas telas de cidades e praias para adicionar novos favoritos.
+      </p>
 
       <ConfirmDialog
         open={Boolean(removing)}

@@ -1,29 +1,22 @@
-import { Waves } from 'lucide-react'
-
 export default function Logo({ inverted = false, className = '' }) {
   return (
-    <div className={`flex items-center gap-3 ${className}`} aria-label="Litoral Norte Weather">
-      <span className="relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-brand-400 via-brand-500 to-brand-700 shadow-lg shadow-brand-900/20 ring-1 ring-white/20">
-        <Waves className="h-5 w-5 text-white" aria-hidden="true" />
-        <span
-          className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-amber-300 shadow-sm"
-          aria-hidden="true"
-        />
-      </span>
+    <div
+      className={`flex items-center gap-2.5 ${className}`}
+      aria-label="Litoral Norte Weather"
+    >
+      <span className="h-2 w-2 shrink-0 rounded-full bg-brand-500" aria-hidden="true" />
       <span
-        className={`text-[1.05rem] font-extrabold tracking-tight ${inverted ? 'text-white' : 'text-ink-950 dark:text-white'}`}
+        className={`text-[17px] font-semibold tracking-[-0.02em] ${
+          inverted ? 'text-white' : 'text-ink-950 dark:text-white'
+        }`}
       >
-        Litoral
-        <span className={inverted ? 'text-brand-300' : 'text-brand-600 dark:text-brand-400'}>
-          {' '}
-          Norte
-        </span>
+        Litoral Norte
         <span
-          className={`ml-1 align-middle text-[9px] font-bold uppercase tracking-[0.18em] ${
-            inverted ? 'text-slate-400' : 'text-slate-400 dark:text-slate-500'
+          className={`ml-1.5 text-[13px] font-normal tracking-normal ${
+            inverted ? 'text-ink-300' : 'text-ink-500 dark:text-ink-300'
           }`}
         >
-          weather
+          Weather
         </span>
       </span>
     </div>

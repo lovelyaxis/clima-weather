@@ -1,4 +1,4 @@
-import { Lock, Mail, Sparkles } from 'lucide-react'
+import { Lock, Mail } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Button from '../components/Button.jsx'
@@ -54,12 +54,12 @@ export default function Login() {
 
   return (
     <div className="card p-6 sm:p-8">
-      <div className="mb-7">
+      <div className="mb-8">
         <p className="eyebrow">Bem-vindo de volta</p>
-        <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-ink-950 dark:text-white">
+        <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-ink-950 dark:text-white">
           Entre na sua conta
         </h2>
-        <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
+        <p className="mt-3 text-[15px] leading-6 text-ink-500 dark:text-ink-300">
           Acompanhe o clima, as condições do mar e os alertas das suas cidades
           favoritas.
         </p>
@@ -98,31 +98,30 @@ export default function Login() {
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
+      <p className="mt-7 text-center text-[13px] text-ink-500 dark:text-ink-300">
         Ainda não tem uma conta?{' '}
         <Link
           to="/register"
-          className="font-bold text-brand-700 underline-offset-4 hover:underline dark:text-brand-300"
+          className="font-medium text-brand-600 underline-offset-4 hover:underline dark:text-brand-300"
         >
           Criar conta
         </Link>
       </p>
 
-      <div className="mt-6 rounded-2xl border border-brand-200/70 bg-brand-50/70 p-4 dark:border-brand-400/20 dark:bg-brand-400/[0.07]">
+      <div className="mt-7 rounded-2xl bg-white/70 p-4 dark:bg-white/[0.04]">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="flex items-center gap-1.5 text-xs font-bold text-brand-900 dark:text-brand-200">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            <p className="text-[12px] font-medium text-ink-950 dark:text-white">
               Conta de demonstração
             </p>
-            <p className="mt-1 text-[11px] leading-5 text-brand-800/80 dark:text-brand-200/70">
+            <p className="mt-1 text-[11px] leading-5 text-ink-500 dark:text-ink-300">
               teste@exemplo.com · 123456
             </p>
           </div>
           <button
             type="button"
             onClick={fillDemoCredentials}
-            className="shrink-0 rounded-lg border border-brand-300/70 bg-white/80 px-2.5 py-1.5 text-[11px] font-bold text-brand-800 transition hover:bg-white dark:border-brand-400/20 dark:bg-white/5 dark:text-brand-200 dark:hover:bg-white/10"
+            className="shrink-0 rounded-full bg-brand-50 px-3 py-1.5 text-[11px] font-medium text-brand-700 transition-colors hover:bg-brand-100 dark:bg-brand-400/15 dark:text-brand-200 dark:hover:bg-brand-400/25"
           >
             Preencher
           </button>

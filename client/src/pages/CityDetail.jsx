@@ -1,14 +1,4 @@
-import {
-  ArrowLeft,
-  CloudRain,
-  Droplets,
-  Sun,
-  Sunrise,
-  Sunset,
-  Thermometer,
-  Waves,
-  Wind,
-} from 'lucide-react'
+import { ArrowLeft, Waves } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Badge } from '../components/Badge.jsx'
@@ -38,14 +28,13 @@ import {
 } from '../lib/units.js'
 import { api } from '../services/api.js'
 
-function DetailTile({ icon: Icon, label, value }) {
+function DetailTile({ label, value }) {
   return (
-    <div className="rounded-xl border border-slate-100 bg-slate-50/60 p-3.5 dark:border-white/5 dark:bg-white/[0.025]">
-      <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-        <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-        {label}
-      </div>
-      <p className="mt-1.5 text-sm font-extrabold text-ink-950 dark:text-white">{value}</p>
+    <div>
+      <p className="text-[11px] text-ink-500 dark:text-ink-300">{label}</p>
+      <p className="mt-1.5 text-lg font-medium tracking-[-0.02em] text-ink-950 dark:text-white">
+        {value}
+      </p>
     </div>
   )
 }
@@ -68,12 +57,12 @@ export default function CityDetail() {
 
   if (error || !city) {
     return (
-      <div className="space-y-4">
+      <div className="space-y-8">
         <Link
           to="/cidades"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 transition hover:text-ink-950 dark:text-slate-400 dark:hover:text-white"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink-500 transition-colors hover:text-ink-950 dark:text-ink-300 dark:hover:text-white"
         >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
           Voltar para cidades
         </Link>
         <ErrorState
@@ -95,12 +84,12 @@ export default function CityDetail() {
     })) ?? []
 
   return (
-    <div className="space-y-6">
+    <div className="page-stack">
       <Link
         to="/cidades"
-        className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 transition hover:text-ink-950 dark:text-slate-400 dark:hover:text-white"
+        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink-500 transition-colors hover:text-ink-950 dark:text-ink-300 dark:hover:text-white"
       >
-        <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+        <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
         Voltar para cidades
       </Link>
 
@@ -111,12 +100,7 @@ export default function CityDetail() {
         actions={
           <>
             <FavoriteButton type="city" id={city.id} size="md" />
-            <Button
-              as={Link}
-              to={`/praias?cidade=${city.slug}`}
-              variant="secondary"
-              icon={Waves}
-            >
+            <Button as={Link} to={`/praias?cidade=${city.slug}`} variant="secondary">
               Praias da cidade
             </Button>
           </>
@@ -124,28 +108,23 @@ export default function CityDetail() {
       />
 
       {current ? (
-        <div className="card overflow-hidden">
-          <div
-            className="h-1.5 w-full"
-            style={{ backgroundColor: city.accent }}
-            aria-hidden="true"
-          />
-          <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-[1fr_1.05fr] lg:items-center">
+        <Card className="p-6 sm:p-8 lg:p-10">
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-center">
             <div>
-              <div className="flex items-start gap-5">
+              <div className="flex flex-wrap items-end gap-5">
                 <WeatherIcon
                   condition={current.condition}
                   isDay={current.isDay}
                   size="xl"
                 />
                 <div>
-                  <p className="text-6xl font-extrabold tracking-tighter text-ink-950 dark:text-white">
+                  <p className="text-7xl font-semibold leading-[0.9] tracking-[-0.055em] text-ink-950 sm:text-8xl dark:text-white">
                     {formatTemperature(current.temperature, temperatureUnit)}
                   </p>
-                  <p className="mt-1 text-sm font-semibold text-slate-600 dark:text-slate-300">
+                  <p className="mt-4 text-[17px] font-medium text-ink-950 dark:text-white">
                     {current.condition.label}
                   </p>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-[13px] text-ink-500 dark:text-ink-300">
                     Sensação de{' '}
                     {formatTemperature(current.apparentTemperature, temperatureUnit)}
                     {today
@@ -155,50 +134,32 @@ export default function CityDetail() {
                 </div>
               </div>
 
-              <div className="mt-5 flex flex-wrap items-center gap-2">
+              <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Badge tone="brand" dot>
                   {current.isDay ? 'Dia' : 'Noite'}
                 </Badge>
-                <span className="text-[11px] text-slate-400">
-                  Atualizado às {formatUpdatedAt(city.weather.fetchedAt)} · fonte Open-Meteo
+                <span className="text-[11px] text-ink-500 dark:text-ink-300">
+                  Atualizado às {formatUpdatedAt(city.weather.fetchedAt)} · Open-Meteo
                 </span>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-3">
               <DetailTile
-                icon={Thermometer}
                 label="Sensação"
                 value={formatTemperature(current.apparentTemperature, temperatureUnit)}
               />
+              <DetailTile label="Umidade" value={`${current.humidity ?? '—'}%`} />
+              <DetailTile label="Vento" value={formatWind(current.windSpeed, windUnit)} />
+              <DetailTile label="Chuva hoje" value={formatRain(today?.precipitationProbabilityMax)} />
+              <DetailTile label="UV máximo" value={today?.uvIndexMax ?? '—'} />
               <DetailTile
-                icon={Droplets}
-                label="Umidade"
-                value={`${current.humidity ?? '—'}%`}
-              />
-              <DetailTile
-                icon={Wind}
-                label="Vento"
-                value={formatWind(current.windSpeed, windUnit)}
-              />
-              <DetailTile
-                icon={CloudRain}
-                label="Chuva hoje"
-                value={formatRain(today?.precipitationProbabilityMax)}
-              />
-              <DetailTile
-                icon={Sun}
-                label="UV máximo"
-                value={today?.uvIndexMax ?? '—'}
-              />
-              <DetailTile
-                icon={Sunrise}
                 label="Sol"
                 value={`${formatHour(today?.sunrise)} · ${formatHour(today?.sunset)}`}
               />
             </div>
           </div>
-        </div>
+        </Card>
       ) : (
         <ErrorState
           title="Dados de clima indisponíveis"
@@ -208,19 +169,21 @@ export default function CityDetail() {
       )}
 
       {today ? (
-        <Card className="p-5 sm:p-6">
-          <div className="mb-4 flex items-center gap-2">
-            <Sunset className="h-4 w-4 text-brand-600 dark:text-brand-300" aria-hidden="true" />
-            <h2 className="text-sm font-bold text-ink-950 dark:text-white">
+        <Card className="p-6 sm:p-8">
+          <div className="mb-6">
+            <h2 className="text-xl font-semibold text-ink-950 dark:text-white">
               Próximos 7 dias
             </h2>
+            <p className="mt-1 text-[13px] text-ink-500 dark:text-ink-300">
+              Temperatura, condição e chance de chuva.
+            </p>
           </div>
           <WeatherForecastStrip days={city.weather.daily} />
         </Card>
       ) : null}
 
       {hourlyPoints.length > 0 ? (
-        <Card className="p-5 sm:p-6">
+        <Card className="p-6 sm:p-8">
           <TrendChart
             points={hourlyPoints}
             title="Temperatura e chance de chuva nas próximas 48h"
@@ -228,25 +191,25 @@ export default function CityDetail() {
             showSecondary
             color="var(--color-brand-500)"
           />
-          <p className="mt-2 text-[11px] text-slate-400">
+          <p className="mt-4 text-[11px] text-ink-500 dark:text-ink-300">
             A linha mostra a temperatura; as barras indicam a chance de chuva em cada hora.
           </p>
         </Card>
       ) : null}
 
       <section>
-        <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="text-base font-bold text-ink-950 dark:text-white">
+            <h2 className="text-xl font-semibold text-ink-950 dark:text-white">
               Praias de {city.name}
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-[13px] text-ink-500 dark:text-ink-300">
               {pluralize(city.beaches.length, 'praia com condições do mar', 'praias com condições do mar')}
             </p>
           </div>
           <Link
             to={`/praias?cidade=${city.slug}`}
-            className="text-xs font-bold text-brand-700 underline-offset-4 hover:underline dark:text-brand-300"
+            className="text-[13px] font-medium text-brand-600 hover:text-brand-700 dark:text-brand-300 dark:hover:text-brand-200"
           >
             Ver todas as praias
           </Link>

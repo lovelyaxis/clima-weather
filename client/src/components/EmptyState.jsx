@@ -1,20 +1,22 @@
 export default function EmptyState({ icon: Icon, title, description, action, className = '' }) {
   return (
     <div
-      className={`flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300/80 bg-white/60 px-6 py-14 text-center dark:border-slate-700 dark:bg-ink-950/40 ${className}`}
+      className={`flex flex-col items-center justify-center rounded-[22px] bg-surface px-6 py-20 text-center dark:bg-surface-dark ${className}`}
     >
       {Icon ? (
-        <span className="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-600 ring-1 ring-brand-200/70 dark:bg-brand-400/10 dark:text-brand-300 dark:ring-brand-400/20">
-          <Icon className="h-6 w-6" aria-hidden="true" />
-        </span>
+        <Icon
+          className="mb-5 h-7 w-7 text-ink-500 dark:text-ink-300"
+          strokeWidth={1.5}
+          aria-hidden="true"
+        />
       ) : null}
-      <h2 className="text-base font-bold text-ink-950 dark:text-white">{title}</h2>
+      <h2 className="text-xl font-semibold text-ink-950 dark:text-white">{title}</h2>
       {description ? (
-        <p className="mt-1.5 max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">
+        <p className="mt-2 max-w-md text-[15px] leading-6 text-ink-500 dark:text-ink-300">
           {description}
         </p>
       ) : null}
-      {action ? <div className="mt-5">{action}</div> : null}
+      {action ? <div className="mt-7">{action}</div> : null}
     </div>
   )
 }

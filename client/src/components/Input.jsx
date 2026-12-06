@@ -19,14 +19,14 @@ function Field({
   const errorText = getErrorText(error)
 
   return (
-    <div className={className}>
+    <div className={`min-w-0 ${className}`}>
       <label
         htmlFor={id}
         className={hideLabel ? 'sr-only' : 'label-text mb-1.5 block'}
       >
         {label}
         {required ? (
-          <span className="ml-0.5 text-coral-500" aria-hidden="true">
+          <span className="ml-0.5 text-coral-600" aria-hidden="true">
             *
           </span>
         ) : null}
@@ -36,13 +36,13 @@ function Field({
         <p
           id={`${id}-error`}
           role="alert"
-          className="mt-1.5 flex items-start gap-1.5 text-xs font-medium text-coral-600 dark:text-coral-400"
+          className="mt-1.5 flex items-start gap-1.5 text-xs font-medium text-coral-600 dark:text-coral-300"
         >
           <CircleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           {errorText}
         </p>
       ) : hint ? (
-        <p id={`${id}-hint`} className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+        <p id={`${id}-hint`} className="mt-1.5 text-xs text-ink-500 dark:text-ink-300">
           {hint}
         </p>
       ) : null}
@@ -84,7 +84,7 @@ export default function Input({
       <div className="relative">
         {Icon ? (
           <Icon
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500 dark:text-ink-300"
             aria-hidden="true"
           />
         ) : null}
@@ -116,7 +116,7 @@ export function PasswordInput(props) {
         <button
           type="button"
           onClick={() => setVisible((current) => !current)}
-          className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-white/10 dark:hover:text-slate-200"
+          className="grid h-8 w-8 place-items-center rounded-full text-ink-500 transition hover:bg-ink-100 hover:text-ink-700 dark:hover:bg-white/10 dark:hover:text-ink-100"
           aria-label={visible ? 'Ocultar senha' : 'Mostrar senha'}
           aria-pressed={visible}
         >
@@ -218,7 +218,7 @@ export function Select({
           {children}
         </select>
         <ChevronDown
-          className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+          className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500 dark:text-ink-300"
           aria-hidden="true"
         />
       </div>
@@ -233,20 +233,20 @@ export function Checkbox({ label, description, className = '', ...props }) {
   return (
     <label
       htmlFor={id}
-      className={`flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-white p-3.5 transition hover:border-slate-300 dark:border-slate-700 dark:bg-slate-950/40 dark:hover:border-slate-600 ${className}`}
+      className={`flex cursor-pointer items-start gap-3 rounded-2xl bg-surface-muted p-4 transition-colors hover:bg-[#f1f1f3] dark:bg-surface-muted-dark dark:hover:bg-white/[0.06] ${className}`}
     >
       <input
         id={id}
         type="checkbox"
-        className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 accent-brand-600 dark:border-slate-600 dark:bg-slate-900"
+        className="mt-0.5 h-4 w-4 rounded border-line text-brand-600 accent-brand-600 dark:border-line-dark dark:bg-surface-dark"
         {...props}
       />
       <span>
-        <span className="block text-sm font-semibold text-ink-900 dark:text-slate-100">
+        <span className="block text-sm font-medium text-ink-900 dark:text-ink-100">
           {label}
         </span>
         {description ? (
-          <span className="mt-0.5 block text-xs leading-5 text-slate-500 dark:text-slate-400">
+          <span className="mt-0.5 block text-xs leading-5 text-ink-500 dark:text-ink-300">
             {description}
           </span>
         ) : null}

@@ -9,15 +9,17 @@ export default function ErrorState({
 }) {
   return (
     <div
-      className={`card flex flex-col items-center justify-center px-6 py-14 text-center ${className}`}
+      className={`flex flex-col items-center justify-center rounded-[22px] bg-surface px-6 py-20 text-center dark:bg-surface-dark ${className}`}
       role="alert"
     >
-      <span className="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-coral-50 text-coral-600 ring-1 ring-coral-200/70 dark:bg-coral-400/10 dark:text-coral-300 dark:ring-coral-400/20">
-        <CircleAlert className="h-6 w-6" aria-hidden="true" />
-      </span>
-      <h2 className="text-base font-bold text-ink-950 dark:text-white">{title}</h2>
+      <CircleAlert
+        className="mb-5 h-7 w-7 text-coral-600 dark:text-coral-300"
+        strokeWidth={1.5}
+        aria-hidden="true"
+      />
+      <h2 className="text-xl font-semibold text-ink-950 dark:text-white">{title}</h2>
       {message ? (
-        <p className="mt-1.5 max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">
+        <p className="mt-2 max-w-md text-[15px] leading-6 text-ink-500 dark:text-ink-300">
           {message}
         </p>
       ) : null}
@@ -27,7 +29,7 @@ export default function ErrorState({
           size="sm"
           icon={RefreshCw}
           onClick={onRetry}
-          className="mt-5"
+          className="mt-6"
         >
           Tentar novamente
         </Button>
