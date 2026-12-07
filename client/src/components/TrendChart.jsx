@@ -1,3 +1,5 @@
+import useInView from '../hooks/useInView.js'
+
 const WIDTH = 720
 const HEIGHT = 230
 const PADDING = { top: 24, right: 18, bottom: 34, left: 44 }
@@ -11,6 +13,7 @@ export default function TrendChart({
   color = 'var(--color-brand-500)',
   className = '',
 }) {
+  const [chartRef, chartInView] = useInView()
   const validPoints = points.filter(
     (point) =>
       point.value !== null &&
@@ -58,7 +61,7 @@ export default function TrendChart({
   const labelEvery = Math.max(1, Math.ceil(validPoints.length / 8))
 
   return (
-    <div className={className}>
+    <div ref={chartRef} className={`${className} ${chartInView ? 'chart-in' : ''}`}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-3">
           <p className="text-sm font-medium text-ink-950 dark:text-white">{title}</p>
@@ -108,7 +111,7 @@ export default function TrendChart({
                     height={height}
                     rx="2"
                     fill="currentColor"
-                    className="text-ink-300 dark:text-ink-600"
+                    className="trend-bar text-ink-300 dark:text-ink-600"
                     opacity="0.35"
                   />
                 )
@@ -122,6 +125,8 @@ export default function TrendChart({
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
+            pathLength={1}
+            className="trend-line"
           />
 
           {validPoints.map((point, index) => (

@@ -1,6 +1,6 @@
 export default function PageHeader({ eyebrow, title, description, actions }) {
   return (
-    <header className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+    <header className="page-header-enter flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0 max-w-3xl">
         {eyebrow ? <p className="eyebrow mb-3">{eyebrow}</p> : null}
         <h1 className="page-heading">{title}</h1>

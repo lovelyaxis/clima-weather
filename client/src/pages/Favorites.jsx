@@ -7,6 +7,7 @@ import EmptyState from '../components/EmptyState.jsx'
 import ErrorState from '../components/ErrorState.jsx'
 import FavoriteCard from '../components/FavoriteCard.jsx'
 import PageHeader from '../components/PageHeader.jsx'
+import RevealGroup from '../components/RevealGroup.jsx'
 import { CardsSkeleton } from '../components/Skeleton.jsx'
 import { useApiQuery } from '../hooks/useApiQuery.js'
 import { useFavorites } from '../hooks/useFavorites.js'
@@ -81,7 +82,7 @@ export default function Favorites() {
               type="button"
               onClick={() => setFilter(item.value)}
               aria-pressed={filter === item.value}
-              className={`rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors duration-200 ${
+              className={`rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors ${
                 filter === item.value
                   ? 'bg-brand-600 text-white'
                   : 'bg-white text-ink-600 hover:bg-ink-100 dark:bg-white/[0.06] dark:text-ink-300 dark:hover:bg-white/10'
@@ -144,7 +145,7 @@ export default function Favorites() {
             }
           />
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <RevealGroup className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {filtered.map((favorite) => (
               <FavoriteCard
                 key={favorite.id}
@@ -153,7 +154,7 @@ export default function Favorites() {
                 removing={removingLoading && removing?.id === favorite.id}
               />
             ))}
-          </div>
+          </RevealGroup>
         )}
       </div>
 

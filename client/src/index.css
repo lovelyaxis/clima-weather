@@ -55,9 +55,22 @@
   --shadow-card: none;
   --shadow-lift: none;
 
-  --animate-fade-in: fade-in 180ms ease-out both;
-  --animate-fade-up: fade-up 220ms ease-out both;
-  --animate-scale-in: scale-in 200ms ease-out both;
+  /* Movimento: durações e easing em um único lugar */
+  --motion-duration-fast: 150ms;
+  --motion-duration-base: 220ms;
+  --motion-duration-reveal: 600ms;
+  --motion-duration-reveal-fast: 300ms;
+  --motion-duration-chart-line: 900ms;
+  --motion-duration-chart-bar: 700ms;
+  --motion-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --motion-reveal-distance: 16px;
+
+  --default-transition-duration: var(--motion-duration-base);
+  --default-transition-timing-function: var(--motion-ease);
+
+  --animate-fade-in: fade-in var(--motion-duration-base) var(--motion-ease) both;
+  --animate-fade-up: fade-up var(--motion-duration-base) var(--motion-ease) both;
+  --animate-scale-in: scale-in var(--motion-duration-base) var(--motion-ease) both;
 
   @keyframes fade-in {
     from {
@@ -71,7 +84,7 @@
   @keyframes fade-up {
     from {
       opacity: 0;
-      transform: translateY(6px);
+      transform: translateY(10px);
     }
     to {
       opacity: 1;
@@ -82,11 +95,49 @@
   @keyframes scale-in {
     from {
       opacity: 0;
-      transform: translateY(4px) scale(0.99);
+      transform: scale(0.96);
     }
     to {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: scale(1);
+    }
+  }
+
+  @keyframes reveal-up {
+    from {
+      opacity: 0;
+      translate: 0 var(--motion-reveal-distance);
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes skeleton-shimmer {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes trend-line-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes trend-bar-grow {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
     }
   }
 }
@@ -102,7 +153,7 @@
   }
 
   body {
-    @apply min-h-screen bg-canvas font-sans text-ink-900 antialiased transition-colors duration-300 dark:bg-canvas-dark dark:text-canvas;
+    @apply min-h-screen bg-canvas font-sans text-ink-900 antialiased transition-colors dark:bg-canvas-dark dark:text-canvas;
   }
 
   #root {
@@ -163,11 +214,24 @@
   }
 
   .card-interactive {
-    @apply transition-colors duration-200 ease-out hover:bg-[#efeff2] dark:hover:bg-[#242426];
+    @apply hover:bg-[#efeff2] dark:hover:bg-[#242426];
+    transition:
+      transform var(--motion-duration-base) var(--motion-ease),
+      background-color var(--motion-duration-base) var(--motion-ease);
+  }
+
+  @media (hover: hover) {
+    .card-interactive:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .card-interactive:focus-within {
+    transform: translateY(-2px);
   }
 
   .field-control {
-    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink-950 outline-none transition duration-200 placeholder:text-ink-400 hover:border-ink-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 disabled:cursor-not-allowed disabled:bg-ink-50 disabled:text-ink-400 dark:border-line-dark dark:bg-surface-dark dark:text-white dark:placeholder:text-ink-400 dark:hover:border-ink-600 dark:focus:border-brand-400 dark:focus:ring-brand-400/10 dark:disabled:bg-ink-900 dark:disabled:text-ink-500;
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink-950 outline-none transition placeholder:text-ink-400 hover:border-ink-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 disabled:cursor-not-allowed disabled:bg-ink-50 disabled:text-ink-400 dark:border-line-dark dark:bg-surface-dark dark:text-white dark:placeholder:text-ink-400 dark:hover:border-ink-600 dark:focus:border-brand-400 dark:focus:ring-brand-400/10 dark:disabled:bg-ink-900 dark:disabled:text-ink-500;
   }
 
   .field-control-error {
@@ -197,6 +261,76 @@
   .page-section {
     @apply space-y-6 lg:space-y-8;
   }
+
+  .page-header-enter {
+    animation: fade-up var(--motion-duration-reveal-fast) var(--motion-ease) both;
+  }
+
+  .reveal-group > * {
+    opacity: 0;
+    translate: 0 var(--motion-reveal-distance);
+  }
+
+  .reveal-group > .reveal-in {
+    opacity: 1;
+    translate: 0 0;
+    animation: reveal-up var(--motion-duration-reveal) var(--motion-ease)
+      var(--reveal-delay, 0ms) backwards;
+  }
+
+  .reveal-group > .reveal-fast {
+    animation-duration: var(--motion-duration-reveal-fast);
+  }
+
+  .reveal-group .page-header-enter {
+    animation: none;
+  }
+
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(255 255 255 / 0.45),
+      transparent
+    );
+    transform: translateX(-100%);
+    animation: skeleton-shimmer 1.8s linear infinite;
+  }
+
+  .dark .skeleton::after {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(255 255 255 / 0.08),
+      transparent
+    );
+  }
+
+  .trend-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .chart-in .trend-line {
+    animation: trend-line-draw var(--motion-duration-chart-line) var(--motion-ease) both;
+  }
+
+  .trend-bar {
+    transform-box: fill-box;
+    transform-origin: bottom;
+  }
+
+  .chart-in .trend-bar {
+    animation: trend-bar-grow var(--motion-duration-chart-bar) var(--motion-ease) both;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -207,5 +341,32 @@
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .reveal-group > * {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+
+  .page-header-enter,
+  .reveal-group > .reveal-in,
+  .chart-in .trend-line,
+  .chart-in .trend-bar {
+    animation: none !important;
+  }
+
+  .trend-line {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .trend-bar {
+    transform: none !important;
+  }
+
+  .card-interactive:hover,
+  .card-interactive:focus-within,
+  .btn-motion:hover,
+  .btn-motion:active {
+    transform: none !important;
   }
 }

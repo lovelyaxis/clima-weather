@@ -11,12 +11,14 @@ import { Badge } from '../components/Badge.jsx'
 import Button from '../components/Button.jsx'
 import Card from '../components/Card.jsx'
 import CityCard from '../components/CityCard.jsx'
+import CountUp from '../components/CountUp.jsx'
 import EmptyState from '../components/EmptyState.jsx'
 import ErrorState from '../components/ErrorState.jsx'
 import FavoriteButton from '../components/FavoriteButton.jsx'
 import FavoriteCard from '../components/FavoriteCard.jsx'
 import { WeatherForecastStrip } from '../components/ForecastStrip.jsx'
 import PageHeader from '../components/PageHeader.jsx'
+import RevealGroup from '../components/RevealGroup.jsx'
 import { Skeleton, StatsSkeleton } from '../components/Skeleton.jsx'
 import StatCard from '../components/StatCard.jsx'
 import WeatherIcon from '../components/WeatherIcon.jsx'
@@ -161,7 +163,7 @@ export default function Dashboard() {
       {header}
 
       {heroCity ? (
-        <section className="rounded-[28px] bg-surface px-6 py-10 sm:px-10 lg:px-14 lg:py-14 dark:bg-surface-dark">
+        <RevealGroup as="section" className="rounded-[28px] bg-surface px-6 py-10 sm:px-10 lg:px-14 lg:py-14 dark:bg-surface-dark">
           <div className="grid gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:items-center">
             <div>
               <p className="eyebrow">
@@ -213,7 +215,7 @@ export default function Dashboard() {
               ))}
             </dl>
           </div>
-        </section>
+        </RevealGroup>
       ) : (
         <EmptyState
           icon={CloudSun}
@@ -227,35 +229,36 @@ export default function Dashboard() {
         />
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <RevealGroup className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Cidades favoritas"
-          value={formatNumber(summary.favoriteCities)}
+          value={<CountUp value={summary.favoriteCities} format={formatNumber} />}
           caption={`${summary.cities} cidades no Litoral Norte`}
         />
         <StatCard
           label="Praias favoritas"
-          value={formatNumber(summary.favoriteBeaches)}
+          value={<CountUp value={summary.favoriteBeaches} format={formatNumber} />}
           caption={`${summary.beaches} praias monitoradas`}
         />
         <StatCard
           label="Alertas ativos"
-          value={formatNumber(summary.activeAlerts)}
+          value={<CountUp value={summary.activeAlerts} format={formatNumber} />}
           caption="Verificações em andamento"
         />
         <StatCard
           label="Alertas disparados"
-          value={formatNumber(summary.triggeredAlerts)}
+          value={<CountUp value={summary.triggeredAlerts} format={formatNumber} />}
           caption={
             summary.triggeredAlerts > 0
               ? 'Veja o que merece atenção'
               : 'Tudo dentro dos limites'
           }
         />
-      </div>
+      </RevealGroup>
 
       {heroCity && heroCity.daily.length > 0 ? (
-        <Card className="p-6 sm:p-8">
+        <RevealGroup>
+          <Card className="p-6 sm:p-8">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="text-xl font-semibold text-ink-950 dark:text-white">
@@ -274,6 +277,7 @@ export default function Dashboard() {
           </div>
           <WeatherForecastStrip days={heroCity.daily} />
         </Card>
+        </RevealGroup>
       ) : null}
 
       <div className="grid gap-14 xl:grid-cols-[1.2fr_0.8fr] xl:gap-10">
@@ -298,11 +302,11 @@ export default function Dashboard() {
           </div>
 
           {favorites.length > 0 ? (
-            <div className="grid gap-4 sm:grid-cols-2">
+            <RevealGroup className="grid gap-4 sm:grid-cols-2">
               {favorites.slice(0, 4).map((favorite) => (
                 <FavoriteCard key={favorite.id} favorite={favorite} />
               ))}
-            </div>
+            </RevealGroup>
           ) : (
             <EmptyState
               icon={Heart}
@@ -335,7 +339,8 @@ export default function Dashboard() {
             </Link>
           </div>
 
-          <Card className="p-5 sm:p-6">
+          <RevealGroup>
+            <Card className="p-5 sm:p-6">
             {triggeredAlerts.length > 0 ? (
               <div className="space-y-2">
                 <Badge tone="danger" dot>
@@ -410,6 +415,7 @@ export default function Dashboard() {
               </div>
             )}
           </Card>
+          </RevealGroup>
         </section>
       </div>
 
@@ -431,15 +437,16 @@ export default function Dashboard() {
           </Link>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <RevealGroup className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {cities.map((city) => (
             <CityCard key={city.id} city={city} />
           ))}
-        </div>
+        </RevealGroup>
       </section>
 
       {recentSearches.length > 0 ? (
-        <Card className="p-6 sm:p-8">
+        <RevealGroup>
+          <Card className="p-6 sm:p-8">
           <div className="mb-5 flex items-center justify-between gap-4">
             <div>
               <h2 className="text-xl font-semibold text-ink-950 dark:text-white">
@@ -491,6 +498,7 @@ export default function Dashboard() {
             ))}
           </ul>
         </Card>
+        </RevealGroup>
       ) : null}
     </div>
   )

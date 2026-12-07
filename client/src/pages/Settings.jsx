@@ -22,6 +22,7 @@ import ConfirmDialog from '../components/ConfirmDialog.jsx'
 import FormAlert from '../components/FormAlert.jsx'
 import Input, { PasswordInput, Select } from '../components/Input.jsx'
 import PageHeader from '../components/PageHeader.jsx'
+import RevealGroup from '../components/RevealGroup.jsx'
 import { Skeleton } from '../components/Skeleton.jsx'
 import { useApiQuery } from '../hooks/useApiQuery.js'
 import { useAuth } from '../hooks/useAuth.js'
@@ -222,7 +223,7 @@ export default function Settings() {
       />
 
       <div className="grid min-w-0 gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="min-w-0 space-y-8">
+        <RevealGroup className="min-w-0 space-y-8">
           <Card className="p-6 sm:p-8">
             <SectionTitle
               icon={User}
@@ -398,9 +399,9 @@ export default function Settings() {
               </ul>
             )}
           </Card>
-        </div>
+        </RevealGroup>
 
-        <aside className="min-w-0 space-y-8">
+        <RevealGroup as="aside" className="min-w-0 space-y-8">
           <Card className="p-6">
             <div className="flex items-center gap-2">
               <Thermometer
@@ -470,7 +471,7 @@ export default function Settings() {
                 type="button"
                 onClick={() => setTheme('light')}
                 aria-pressed={theme === 'light'}
-                className={`flex items-center justify-center gap-2 rounded-2xl px-3 py-3 text-[12px] font-medium transition-colors duration-200 ${
+                className={`flex items-center justify-center gap-2 rounded-2xl px-3 py-3 text-[12px] font-medium transition-colors ${
                   theme === 'light'
                     ? 'bg-brand-50 text-brand-700 dark:bg-brand-400/15 dark:text-brand-200'
                     : 'bg-white/60 text-ink-500 hover:bg-white dark:bg-white/[0.04] dark:text-ink-300 dark:hover:bg-white/[0.08]'
@@ -483,7 +484,7 @@ export default function Settings() {
                 type="button"
                 onClick={() => setTheme('dark')}
                 aria-pressed={theme === 'dark'}
-                className={`flex items-center justify-center gap-2 rounded-2xl px-3 py-3 text-[12px] font-medium transition-colors duration-200 ${
+                className={`flex items-center justify-center gap-2 rounded-2xl px-3 py-3 text-[12px] font-medium transition-colors ${
                   theme === 'dark'
                     ? 'bg-brand-50 text-brand-700 dark:bg-brand-400/15 dark:text-brand-200'
                     : 'bg-white/60 text-ink-500 hover:bg-white dark:bg-white/[0.04] dark:text-ink-300 dark:hover:bg-white/[0.08]'
@@ -552,7 +553,7 @@ export default function Settings() {
               </li>
             </ul>
           </Card>
-        </aside>
+        </RevealGroup>
       </div>
 
       <ConfirmDialog

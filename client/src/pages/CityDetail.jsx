@@ -10,6 +10,7 @@ import ErrorState from '../components/ErrorState.jsx'
 import FavoriteButton from '../components/FavoriteButton.jsx'
 import { WeatherForecastStrip } from '../components/ForecastStrip.jsx'
 import PageHeader from '../components/PageHeader.jsx'
+import RevealGroup from '../components/RevealGroup.jsx'
 import { DetailSkeleton } from '../components/Skeleton.jsx'
 import TrendChart from '../components/TrendChart.jsx'
 import WeatherIcon from '../components/WeatherIcon.jsx'
@@ -84,7 +85,7 @@ export default function CityDetail() {
     })) ?? []
 
   return (
-    <div className="page-stack">
+    <RevealGroup className="page-stack">
       <Link
         to="/cidades"
         className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink-500 transition-colors hover:text-ink-950 dark:text-ink-300 dark:hover:text-white"
@@ -229,6 +230,6 @@ export default function CityDetail() {
           />
         )}
       </section>
-    </div>
+    </RevealGroup>
   )
 }

@@ -63,7 +63,7 @@ export default function FavoriteButton({
       aria-busy={disabled || undefined}
       aria-label={label}
       title={label}
-      className={`grid shrink-0 place-items-center rounded-full transition-colors duration-200 ${
+      className={`grid shrink-0 place-items-center rounded-full transition-colors ${
         active
           ? 'bg-brand-50 text-brand-600 hover:bg-brand-100 dark:bg-brand-400/15 dark:text-brand-200 dark:hover:bg-brand-400/25'
           : 'text-ink-500 hover:bg-ink-100 hover:text-brand-600 dark:hover:bg-white/10 dark:hover:text-brand-200'

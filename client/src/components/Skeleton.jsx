@@ -1,7 +1,7 @@
 export function Skeleton({ className = '' }) {
   return (
     <div
-      className={`animate-pulse rounded-xl bg-ink-200/70 dark:bg-white/10 ${className}`}
+      className={`skeleton rounded-xl bg-ink-200/70 dark:bg-white/10 ${className}`}
       aria-hidden="true"
     />
   )

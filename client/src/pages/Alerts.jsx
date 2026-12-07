@@ -18,6 +18,7 @@ import ConfirmDialog from '../components/ConfirmDialog.jsx'
 import EmptyState from '../components/EmptyState.jsx'
 import ErrorState from '../components/ErrorState.jsx'
 import PageHeader from '../components/PageHeader.jsx'
+import RevealGroup from '../components/RevealGroup.jsx'
 import { Skeleton } from '../components/Skeleton.jsx'
 import { useApiQuery } from '../hooks/useApiQuery.js'
 import { useUnits } from '../hooks/useUnits.js'
@@ -34,12 +35,12 @@ function ActiveSwitch({ checked, onChange, busy, label }) {
       aria-label={label}
       onClick={onChange}
       disabled={busy}
-      className={`relative h-6 w-11 shrink-0 rounded-full transition-colors duration-200 ${
+      className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
         checked ? 'bg-brand-600 dark:bg-brand-500' : 'bg-ink-200 dark:bg-ink-700'
       } ${busy ? 'opacity-50' : ''}`}
     >
       <span
-        className={`absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white transition-transform duration-200 ${
+        className={`absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white transition-transform ${
           checked ? 'translate-x-5' : 'translate-x-0'
         }`}
         aria-hidden="true"
@@ -133,29 +134,31 @@ export default function Alerts() {
         }
       />
 
-      <Card className="p-6 sm:p-8">
-        <h2 className="text-lg font-semibold text-ink-950 dark:text-white">
-          Como os alertas são avaliados
-        </h2>
-        <p className="mt-2 max-w-2xl text-[13px] leading-6 text-ink-500 dark:text-ink-300">
-          A chuva considera a maior probabilidade prevista para as próximas 24
-          horas. O vento e as ondas usam as condições atuais da cidade.
-        </p>
-        <div className="mt-5 grid gap-3 sm:grid-cols-3">
-          <div className="flex items-center gap-2 text-[12px] text-ink-600 dark:text-ink-300">
-            <CloudRain className="h-4 w-4 text-ink-500 dark:text-ink-300" strokeWidth={1.7} aria-hidden="true" />
-            Chuva · próximas 24h
+      <RevealGroup>
+        <Card className="p-6 sm:p-8">
+          <h2 className="text-lg font-semibold text-ink-950 dark:text-white">
+            Como os alertas são avaliados
+          </h2>
+          <p className="mt-2 max-w-2xl text-[13px] leading-6 text-ink-500 dark:text-ink-300">
+            A chuva considera a maior probabilidade prevista para as próximas 24
+            horas. O vento e as ondas usam as condições atuais da cidade.
+          </p>
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            <div className="flex items-center gap-2 text-[12px] text-ink-600 dark:text-ink-300">
+              <CloudRain className="h-4 w-4 text-ink-500 dark:text-ink-300" strokeWidth={1.7} aria-hidden="true" />
+              Chuva · próximas 24h
+            </div>
+            <div className="flex items-center gap-2 text-[12px] text-ink-600 dark:text-ink-300">
+              <Wind className="h-4 w-4 text-ink-500 dark:text-ink-300" strokeWidth={1.7} aria-hidden="true" />
+              Vento · agora
+            </div>
+            <div className="flex items-center gap-2 text-[12px] text-ink-600 dark:text-ink-300">
+              <Waves className="h-4 w-4 text-ink-500 dark:text-ink-300" strokeWidth={1.7} aria-hidden="true" />
+              Ondas · agora
+            </div>
           </div>
-          <div className="flex items-center gap-2 text-[12px] text-ink-600 dark:text-ink-300">
-            <Wind className="h-4 w-4 text-ink-500 dark:text-ink-300" strokeWidth={1.7} aria-hidden="true" />
-            Vento · agora
-          </div>
-          <div className="flex items-center gap-2 text-[12px] text-ink-600 dark:text-ink-300">
-            <Waves className="h-4 w-4 text-ink-500 dark:text-ink-300" strokeWidth={1.7} aria-hidden="true" />
-            Ondas · agora
-          </div>
-        </div>
-      </Card>
+        </Card>
+      </RevealGroup>
 
       {loading ? (
         <div className="space-y-4" aria-hidden="true">
@@ -187,7 +190,7 @@ export default function Alerts() {
             {triggeredCount > 0 ? ` · ${triggeredCount} disparado${triggeredCount === 1 ? '' : 's'}` : ''}
           </p>
 
-          <div className="space-y-4">
+          <RevealGroup className="space-y-4">
             {list.map((alert) => (
               <Card key={alert.id} className="p-6">
                 <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
@@ -320,7 +323,7 @@ export default function Alerts() {
                 </div>
               </Card>
             ))}
-          </div>
+          </RevealGroup>
         </div>
       )}
 

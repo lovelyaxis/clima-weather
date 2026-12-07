@@ -7,6 +7,7 @@ import EmptyState from '../components/EmptyState.jsx'
 import ErrorState from '../components/ErrorState.jsx'
 import Input from '../components/Input.jsx'
 import PageHeader from '../components/PageHeader.jsx'
+import RevealGroup from '../components/RevealGroup.jsx'
 import { CardsSkeleton } from '../components/Skeleton.jsx'
 import { useApiQuery } from '../hooks/useApiQuery.js'
 import { pluralize } from '../lib/format.js'
@@ -85,11 +86,11 @@ export default function Cities() {
             <p className="text-[13px] text-ink-500 dark:text-ink-300">
               {pluralize(filtered.length, 'cidade encontrada', 'cidades encontradas')}
             </p>
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <RevealGroup className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {filtered.map((city) => (
                 <CityCard key={city.id} city={city} />
               ))}
-            </div>
+            </RevealGroup>
           </>
         )}
       </div>

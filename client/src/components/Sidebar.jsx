@@ -28,7 +28,7 @@ export default function Sidebar({ open, onClose }) {
   return (
     <>
       <div
-        className={`fixed inset-0 z-40 bg-black/20 backdrop-blur-sm transition-opacity duration-200 lg:hidden ${
+        className={`fixed inset-0 z-40 bg-black/20 backdrop-blur-sm transition-opacity lg:hidden ${
           open ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
         onClick={onClose}
@@ -38,7 +38,7 @@ export default function Sidebar({ open, onClose }) {
       <aside
         id="app-sidebar"
         aria-label="Navegação principal"
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-black/5 bg-white/85 backdrop-blur-xl transition-transform duration-200 ease-out lg:z-30 lg:translate-x-0 dark:border-white/10 dark:bg-black/80 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-black/5 bg-white/85 backdrop-blur-xl transition-transform lg:z-30 lg:translate-x-0 dark:border-white/10 dark:bg-black/80 ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -66,7 +66,7 @@ export default function Sidebar({ open, onClose }) {
                 end={end}
                 onClick={onClose}
                 className={({ isActive }) =>
-                  `group flex items-center gap-3 rounded-full px-3.5 py-2.5 text-[13px] font-medium transition-colors duration-200 ${
+                  `group flex items-center gap-3 rounded-full px-3.5 py-2.5 text-[13px] font-medium transition-colors ${
                     isActive
                       ? 'bg-surface text-ink-950 dark:bg-white/10 dark:text-white'
                       : 'text-ink-500 hover:bg-ink-50 hover:text-ink-950 dark:text-ink-300 dark:hover:bg-white/[0.06] dark:hover:text-white'

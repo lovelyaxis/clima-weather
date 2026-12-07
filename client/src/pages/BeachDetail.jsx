@@ -8,6 +8,7 @@ import ErrorState from '../components/ErrorState.jsx'
 import FavoriteButton from '../components/FavoriteButton.jsx'
 import { MarineForecastStrip } from '../components/ForecastStrip.jsx'
 import PageHeader from '../components/PageHeader.jsx'
+import RevealGroup from '../components/RevealGroup.jsx'
 import { DetailSkeleton } from '../components/Skeleton.jsx'
 import TrendChart from '../components/TrendChart.jsx'
 import WeatherIcon from '../components/WeatherIcon.jsx'
@@ -101,7 +102,7 @@ export default function BeachDetail() {
     })) ?? []
 
   return (
-    <div className="page-stack">
+    <RevealGroup className="page-stack">
       <Link
         to="/praias"
         className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink-500 transition-colors hover:text-ink-950 dark:text-ink-300 dark:hover:text-white"
@@ -282,6 +283,6 @@ export default function BeachDetail() {
           dos Portos. A tábua de marés não é fornecida pela Open-Meteo Marine.
         </p>
       </Card>
-    </div>
+    </RevealGroup>
   )
 }
